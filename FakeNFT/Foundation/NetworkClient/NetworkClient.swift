@@ -118,7 +118,7 @@ struct DefaultNetworkClient: NetworkClient {
         var urlRequest = URLRequest(url: endpoint)
         urlRequest.httpMethod = request.httpMethod.rawValue
 
-        urlRequest.addValue(RequestConstants.token, forHTTPHeaderField: "X-Practicum-Mobile-Token")
+        urlRequest.addValue(RequestConstants.token, forHTTPHeaderField: "ecbf396d-aee5-4b89-b6d0-29a4e9e6900c")
 
         if let dtoDictionary = request.dto?.asDictionary() {
             var urlComponents = URLComponents()

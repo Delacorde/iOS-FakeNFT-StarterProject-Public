@@ -1,6 +1,6 @@
 import Foundation
 
-struct ProfileViewModel: Decodable{
+struct Profile: Decodable{
     let name: String
     let description: String
     let avatar: String

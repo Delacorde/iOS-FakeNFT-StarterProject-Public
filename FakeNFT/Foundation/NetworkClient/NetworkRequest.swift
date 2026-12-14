@@ -11,14 +11,20 @@ protocol NetworkRequest {
     var endpoint: URL? { get }
     var httpMethod: HttpMethod { get }
     var dto: Dto? { get }
+    var catalogDto: CatalogDto? { get }
 }
 
 protocol Dto {
-    func asDictionary() -> [String: String]
+    func asDictionary() -> [String: Any]
+}
+
+protocol CatalogDto {
+    func asDictionary() -> [String: Any]
 }
 
 // default values
 extension NetworkRequest {
     var httpMethod: HttpMethod { .get }
     var dto: Encodable? { nil }
+    var catalogDto: CatalogDto? { nil } 
 }

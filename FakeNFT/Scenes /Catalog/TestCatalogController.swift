@@ -33,47 +33,6 @@ final class TestCatalogViewController: UIViewController {
         let nftViewController = assembly.build(with: nftInput)
         present(nftViewController, animated: true)
     }
- 
-//    @objc
-//    private func testProfilePutRequest(){
-//        let url = URL(string: "\(RequestConstants.baseURL)/api/v1/profile/1")!
-//        
-//        var request = URLRequest(url: url)
-//        request.httpMethod = HttpMethod.put.rawValue
-//        
-//        request.setValue(
-//            "application/json",
-//            forHTTPHeaderField: "Content-Type"
-//        )
-//
-//        request.setValue(
-//            RequestConstants.token,
-//            forHTTPHeaderField: "X-Practicum-Mobile-Token"
-//        )
-//        
-//        let body: [String: [String]] = [
-//            "likes": ["1", "2", "3"]
-//        ]
-//        
-//        request.httpBody = try? JSONSerialization.data(
-//            withJSONObject: body
-//        )
-//        
-//        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-//            if let error = error{
-//                print(error)
-//            }
-//            
-//            if let response = response as? HTTPURLResponse {
-//                print("Status code:", response.statusCode)
-//            }
-//            
-//            if let data {
-//                print(String(data: data, encoding: .utf8) ?? "Empty response")
-//            }
-//        }
-//        task.resume()
-//    }
 }
 
 private enum Constants {

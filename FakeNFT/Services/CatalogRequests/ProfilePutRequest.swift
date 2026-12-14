@@ -1,11 +1,12 @@
 import Foundation
 
-struct ProfilePutRequest: CatalogNetworkRequest {
+struct ProfilePutRequest: NetworkRequest {
     var endpoint: URL? {
        URL(string: "\(RequestConstants.baseURL)/api/v1/profile/1")
     }
-    var httpMethod: HttpMethod = .put
-    var dto: CatalogDto?
+    let httpMethod: HttpMethod = .put
+    var dto: Dto?
+    var catalogDto: CatalogDto?
 }
 
 struct ProfileDtoObject: CatalogDto {
@@ -17,9 +18,3 @@ struct ProfileDtoObject: CatalogDto {
         ]
     }
 }
-
-struct ProfilePutResponse: Decodable {
-    let name: String
-    let devices: [String]
-}
-

@@ -31,7 +31,6 @@
 		2926EA6A30CD43C900FB920A /* Order.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA6930CD43C700FB920A /* Order.swift */; };
 		2926EA6C30CD43E900FB920A /* OrderGetRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA6B30CD43E200FB920A /* OrderGetRequest.swift */; };
 		2926EA6E30CED0B200FB920A /* ProfilePutRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA6D30CED0AC00FB920A /* ProfilePutRequest.swift */; };
-		2926EA7030CED45A00FB920A /* CatalogNetworkRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA6F30CED44900FB920A /* CatalogNetworkRequest.swift */; };
 		2926EA7230CEDAC900FB920A /* OrdersPutRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA7130CEDABC00FB920A /* OrdersPutRequest.swift */; };
 		3F478ECF29DB474E00F6D39E /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ECE29DB474E00F6D39E /* Colors.swift */; };
 		3F478ED129DB476500F6D39E /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ED029DB476500F6D39E /* Fonts.swift */; };
@@ -100,7 +99,6 @@
 		2926EA6930CD43C700FB920A /* Order.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Order.swift; sourceTree = "<group>"; };
 		2926EA6B30CD43E200FB920A /* OrderGetRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderGetRequest.swift; sourceTree = "<group>"; };
 		2926EA6D30CED0AC00FB920A /* ProfilePutRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePutRequest.swift; sourceTree = "<group>"; };
-		2926EA6F30CED44900FB920A /* CatalogNetworkRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogNetworkRequest.swift; sourceTree = "<group>"; };
 		2926EA7130CEDABC00FB920A /* OrdersPutRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersPutRequest.swift; sourceTree = "<group>"; };
 		3F478ECE29DB474E00F6D39E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		3F478ED029DB476500F6D39E /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
@@ -361,7 +359,6 @@
 		3F6806CF29CBBDB100B4F915 /* NetworkClient */ = {
 			isa = PBXGroup;
 			children = (
-				2926EA6F30CED44900FB920A /* CatalogNetworkRequest.swift */,
 				3F6806D029CBBE6B00B4F915 /* NetworkClient.swift */,
 				3F6806D229CBBE9600B4F915 /* NetworkRequest.swift */,
 				3F6806D429CBBEC700B4F915 /* NetworkTask.swift */,
@@ -569,7 +566,6 @@
 				0CF2C2DD2A783CE600FDC837 /* ErrorView.swift in Sources */,
 				0C79EE682A76DE0900EE90EA /* NftDetailPresenter.swift in Sources */,
 				3F68069B29CBBAF100B4F915 /* ProductDetailsTableViewController.swift in Sources */,
-				2926EA7030CED45A00FB920A /* CatalogNetworkRequest.swift in Sources */,
 				0CFCB7402A78002A0009A829 /* ExamplePutService.swift in Sources */,
 				3F6806D529CBBEC700B4F915 /* NetworkTask.swift in Sources */,
 				0CF2C2DB2A783C1B00FDC837 /* LoadingView.swift in Sources */,

@@ -35,6 +35,8 @@
 		2926EA7530CFDB3F00FB920A /* CatalogServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA7430CFDB3900FB920A /* CatalogServiceImpl.swift */; };
 		2926EA7730CFDB6600FB920A /* CatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EA7630CFDB6200FB920A /* CatalogService.swift */; };
 		2926EAE630D042B900FB920A /* CatalogPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE530D042B400FB920A /* CatalogPresenter.swift */; };
+		2926EAE830D1529F00FB920A /* SortingStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE730D1529800FB920A /* SortingStorage.swift */; };
+		2926EAEA30D1558600FB920A /* CollectionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE930D1557E00FB920A /* CollectionPresenter.swift */; };
 		3F478ECF29DB474E00F6D39E /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ECE29DB474E00F6D39E /* Colors.swift */; };
 		3F478ED129DB476500F6D39E /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ED029DB476500F6D39E /* Fonts.swift */; };
 		3F603CCD29DB4A53000C43D7 /* ProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 3F603CCC29DB4A53000C43D7 /* ProgressHUD */; };
@@ -106,6 +108,8 @@
 		2926EA7430CFDB3900FB920A /* CatalogServiceImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogServiceImpl.swift; sourceTree = "<group>"; };
 		2926EA7630CFDB6200FB920A /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogService.swift; sourceTree = "<group>"; };
 		2926EAE530D042B400FB920A /* CatalogPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogPresenter.swift; sourceTree = "<group>"; };
+		2926EAE730D1529800FB920A /* SortingStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortingStorage.swift; sourceTree = "<group>"; };
+		2926EAE930D1557E00FB920A /* CollectionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionPresenter.swift; sourceTree = "<group>"; };
 		3F478ECE29DB474E00F6D39E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		3F478ED029DB476500F6D39E /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		3F68069329CBBAF100B4F915 /* FakeNFT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FakeNFT.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -203,6 +207,7 @@
 		0CFCB7472A7808870009A829 /* Catalog */ = {
 			isa = PBXGroup;
 			children = (
+				2926EAE930D1557E00FB920A /* CollectionPresenter.swift */,
 				2926EAE530D042B400FB920A /* CatalogPresenter.swift */,
 				0CFCB7482A7808900009A829 /* TestCatalogController.swift */,
 			);
@@ -212,6 +217,7 @@
 		0CFCB74C2A7817C30009A829 /* MemoryStorage */ = {
 			isa = PBXGroup;
 			children = (
+				2926EAE730D1529800FB920A /* SortingStorage.swift */,
 				0CFCB74D2A7817DC0009A829 /* NftStorage.swift */,
 			);
 			path = MemoryStorage;
@@ -580,6 +586,7 @@
 				2926EA6C30CD43E900FB920A /* OrderGetRequest.swift in Sources */,
 				0C79EE6A2A76DE1000EE90EA /* NftDetailAssembly.swift in Sources */,
 				3FC8C39329D246BA0081F015 /* DateFormatters+Presets.swift in Sources */,
+				2926EAE830D1529F00FB920A /* SortingStorage.swift in Sources */,
 				0CFCB7422A78013E0009A829 /* Nft.swift in Sources */,
 				0CF2C2DD2A783CE600FDC837 /* ErrorView.swift in Sources */,
 				0C79EE682A76DE0900EE90EA /* NftDetailPresenter.swift in Sources */,
@@ -610,6 +617,7 @@
 				0CFCB7492A7808900009A829 /* TestCatalogController.swift in Sources */,
 				2926EA6630CD431100FB920A /* Profile.swift in Sources */,
 				2926EA6830CD435400FB920A /* ProfileGetRequest.swift in Sources */,
+				2926EAEA30D1558600FB920A /* CollectionPresenter.swift in Sources */,
 				3F6806D129CBBE6B00B4F915 /* NetworkClient.swift in Sources */,
 				0CFCB7442A7802440009A829 /* NftDetailInput.swift in Sources */,
 				0C79EE632A76DD1900EE90EA /* RequestConstants.swift in Sources */,

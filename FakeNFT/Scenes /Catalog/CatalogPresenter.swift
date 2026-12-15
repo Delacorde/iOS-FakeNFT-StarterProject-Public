@@ -13,10 +13,12 @@ enum CollectionsSortType: String {
 final class CatalogPresenter: CatalogPresenterProtocol{
     private let service: CatalogService
     private var collections: [NFTCollection] = []
+    private let sortingStorage = SortingStorage()
     private var sortType: CollectionsSortType = .nftCount
     
     init(networkClient: NetworkClient) {
         self.service = CatalogServiceImpl(networkClient: networkClient)
+        self.sortType = sortingStorage.sortType
     }
     
     func loadCollections(){
@@ -33,6 +35,7 @@ final class CatalogPresenter: CatalogPresenterProtocol{
     
     func sortCollections(by type: CollectionsSortType){
         sortType = type
+        sortingStorage.sortType = type
         applySort()
     }
     

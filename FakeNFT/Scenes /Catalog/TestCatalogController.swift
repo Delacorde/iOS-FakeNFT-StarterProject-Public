@@ -4,6 +4,8 @@ final class TestCatalogViewController: UIViewController {
 
     let servicesAssembly: ServicesAssembly
     let testNftButton = UIButton()
+    let networkClient = DefaultNetworkClient()
+    lazy var catalogPresenter = CatalogPresenter(networkClient: networkClient)
 
     init(servicesAssembly: ServicesAssembly) {
         self.servicesAssembly = servicesAssembly
@@ -24,6 +26,8 @@ final class TestCatalogViewController: UIViewController {
         testNftButton.setTitle(Constants.openNftTitle, for: .normal)
         testNftButton.addTarget(self, action: #selector(showNft), for: .touchUpInside)
         testNftButton.setTitleColor(.systemBlue, for: .normal)
+        
+        catalogPresenter.loadCollections()
     }
 
     @objc

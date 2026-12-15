@@ -2,6 +2,8 @@ import Foundation
 
 protocol CollectionPresenterProtocol{
     func viewDidLoad()
+    func didTapCart(at index: Int)
+    func didTapLike(at index: Int)
 }
 
 final class CollectionPresenter: CollectionPresenterProtocol{
@@ -41,13 +43,50 @@ final class CollectionPresenter: CollectionPresenterProtocol{
         }
     }
     
+    func didTapLike(at index: Int){
+        let id = nfts[index].id
+        
+        let handler: ProfileCompletion = { [weak self] result in
+            switch result{
+            case .success(let profile):
+                self?.likes = profile.likes
+            case .failure(let error):
+                print(error)
+            }
+        }
+        
+        if !likes.contains(id){
+            catalogService.addLike(id: id, completion: handler)
+        }else{
+            catalogService.removeLike(id: id, completion: handler)
+        }
+    }
+    
+    func didTapCart(at index: Int){
+        let id = nfts[index].id
+        
+        let handler: OrderCompletion = { [weak self] result in
+            switch result{
+            case .success(let order):
+                self?.cartIds = order.nfts
+            case .failure(let error):
+                print(error)
+            }
+        }
+        
+        if !cartIds.contains(id){
+            catalogService.addToCart(id: id, completion: handler)
+        }else{
+            catalogService.removeFromCart(id: id, completion: handler)
+        }
+    }
+    
     private func loadCollectionById(completion: @escaping () -> Void){
         catalogService.loadCollection(id: id){ [weak self] result in
             switch result{
             case .success(let collection):
                 self?.collection = collection
                 self?.loadNfts(ids: collection.nfts, completion: completion)
-                print(collection)
             case .failure(let error):
                 print(error)
                 completion()
@@ -60,7 +99,6 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             switch result {
             case .success(let nfts):
                 self?.nfts = nfts
-                print(nfts.count)
             case .failure(let error):
                 print(error)
             }

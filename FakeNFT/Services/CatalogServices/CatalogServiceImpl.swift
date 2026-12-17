@@ -40,85 +40,56 @@ final class CatalogServiceImpl: CatalogService{
         }
     }
     
-    // TODO: Дублирование кода оптимизировать на будущее
     func addLike(id: String, completion: @escaping ProfileCompletion) {
-        let likesRequest = ProfileGetRequest()
-        networkClient.send(request: likesRequest, type: Profile.self) { result in
-            switch result{
-            case .success(let profile):
-                var profileLikes = profile.likes
-                
-                if !profileLikes.contains(id){
-                    profileLikes.append(id)
-                }
-                
-                let request = ProfilePutRequest(catalogDto: ProfileDtoObject(likes: profileLikes))
-                self.networkClient.send(request: request, type: Profile.self) { result in
-                    completion(result)
-                }
-                
-            case .failure(let error):
-                completion(.failure(error))
-            }
-        }
+        updateLikes({ likes in
+            likes.contains(id) ? likes : likes + [id]
+        }, completion: completion)
     }
     
     func removeLike(id: String, completion: @escaping ProfileCompletion) {
-        let likesRequest = ProfileGetRequest()
-        networkClient.send(request: likesRequest, type: Profile.self) { result in
-            switch result{
-            case .success(let profile):
-                var profileLikes = profile.likes
-                
-                profileLikes.removeAll { $0 == id }
-                
-                let request = ProfilePutRequest(catalogDto: ProfileDtoObject(likes: profileLikes))
-                self.networkClient.send(request: request, type: Profile.self) { result in
-                    completion(result)
-                }
-                
-            case .failure(let error):
-                completion(.failure(error))
-            }
-        }
+        updateLikes({ likes in
+            likes.filter { $0 != id }
+        }, completion: completion)
     }
     
     func addToCart(id: String, completion: @escaping OrderCompletion) {
-        let nftsRequest = OrderGetRequest()
-        networkClient.send(request: nftsRequest, type: Order.self) { result in
-            switch result{
-            case .success(let order):
-                var orderNfts = order.nfts
-                
-                if !orderNfts.contains(id){
-                    orderNfts.append(id)
-                }
-
-                let request = OrdersPutRequest(catalogDto: OrdersDtoObject(nfts: orderNfts))
-                self.networkClient.send(request: request, type: Order.self) { result in
-                    completion(result)
-                }
-                
+        updateCart({ nfts in
+            nfts.contains(id) ? nfts : nfts + [id]
+        }, completion: completion)
+    }
+    
+    func removeFromCart(id: String, completion: @escaping OrderCompletion) {
+        updateCart({ nfts in
+            nfts.filter { $0 != id }
+        }, completion: completion)
+    }
+    
+    private func updateLikes(
+        _ change: @escaping ([String]) -> [String],
+        completion: @escaping ProfileCompletion
+    ) {
+        networkClient.send(request: ProfileGetRequest(), type: Profile.self) { [weak self] result in
+            switch result {
+            case .success(let profile):
+                let newLikes = change(profile.likes)
+                let request = ProfilePutRequest(catalogDto: ProfileDtoObject(likes: newLikes))
+                self?.networkClient.send(request: request, type: Profile.self, onResponse: completion)
             case .failure(let error):
                 completion(.failure(error))
             }
         }
     }
     
-    func removeFromCart(id: String, completion: @escaping OrderCompletion) {
-        let nftsRequest = OrderGetRequest()
-        networkClient.send(request: nftsRequest, type: Order.self) { result in
-            switch result{
+    private func updateCart(
+        _ change: @escaping ([String]) -> [String],
+        completion: @escaping OrderCompletion
+    ) {
+        networkClient.send(request: OrderGetRequest(), type: Order.self) { [weak self] result in
+            switch result {
             case .success(let order):
-                var orderNfts = order.nfts
-
-                orderNfts.removeAll { $0 == id }
-
-                let request = OrdersPutRequest(catalogDto: OrdersDtoObject(nfts: orderNfts))
-                self.networkClient.send(request: request, type: Order.self) { result in
-                    completion(result)
-                }
-                
+                let newNfts = change(order.nfts)
+                let request = OrdersPutRequest(catalogDto: OrdersDtoObject(nfts: newNfts))
+                self?.networkClient.send(request: request, type: Order.self, onResponse: completion)
             case .failure(let error):
                 completion(.failure(error))
             }

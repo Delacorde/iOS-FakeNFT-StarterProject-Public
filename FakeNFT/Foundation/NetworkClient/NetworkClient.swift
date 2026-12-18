@@ -125,12 +125,32 @@ struct DefaultNetworkClient: NetworkClient {
             let queryItems = dtoDictionary.map { field in
                 URLQueryItem(
                     name: field.key,
-                    value: field.value
-                    )
+                    value: field.value as? String
+                )
             }
             urlComponents.queryItems = queryItems
             urlRequest.httpBody = urlComponents.query?.data(using: .utf8)
             urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
+        
+        if let catalogDictiomary = request.catalogDto?.asDictionary() {
+            var urlComponents = URLComponents()
+            
+            let queryItems = catalogDictiomary.flatMap { field -> [URLQueryItem] in
+                switch field.value{
+                case let array as [String]:
+                    if array.isEmpty{
+                        return [URLQueryItem(name: field.key, value: "null")]
+                    }
+                    return array.map { URLQueryItem(name: field.key, value: $0) }
+                case let string as String:
+                    return [URLQueryItem(name: field.key, value: string)]
+                default:
+                    return []
+                }
+            }
+            urlComponents.queryItems = queryItems
+            urlRequest.httpBody = urlComponents.query?.data(using: .utf8)
         }
 
         urlRequest.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")

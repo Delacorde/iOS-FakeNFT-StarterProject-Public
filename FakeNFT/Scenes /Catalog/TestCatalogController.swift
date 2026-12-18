@@ -18,7 +18,7 @@ final class TestCatalogViewController: UIViewController {
         super.viewDidLoad()
 
         view.backgroundColor = .systemBackground
-
+        
         view.addSubview(testNftButton)
         testNftButton.constraintCenters(to: view)
         testNftButton.setTitle(Constants.openNftTitle, for: .normal)

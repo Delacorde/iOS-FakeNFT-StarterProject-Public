@@ -1,8 +1,12 @@
 import Foundation
 
 final class SortingStorage{
-    private let storage = UserDefaults.standard
+    private let storage: UserDefaults
     private let key = "catalogSortType"
+    
+    init(storage: UserDefaults = .standard) {
+        self.storage = storage
+    }
     
     var sortType: CollectionsSortType{
         get{

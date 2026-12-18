@@ -37,6 +37,8 @@
 		2926EAE630D042B900FB920A /* CatalogPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE530D042B400FB920A /* CatalogPresenter.swift */; };
 		2926EAE830D1529F00FB920A /* SortingStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE730D1529800FB920A /* SortingStorage.swift */; };
 		2926EAEA30D1558600FB920A /* CollectionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE930D1557E00FB920A /* CollectionPresenter.swift */; };
+		2926EAEC30D5400100FB920A /* LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAEB30D53FFB00FB920A /* LoadingState.swift */; };
+		2926EAF130D540D900FB920A /* error+extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAF030D540D000FB920A /* error+extension.swift */; };
 		3F478ECF29DB474E00F6D39E /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ECE29DB474E00F6D39E /* Colors.swift */; };
 		3F478ED129DB476500F6D39E /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ED029DB476500F6D39E /* Fonts.swift */; };
 		3F603CCD29DB4A53000C43D7 /* ProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 3F603CCC29DB4A53000C43D7 /* ProgressHUD */; };
@@ -110,6 +112,8 @@
 		2926EAE530D042B400FB920A /* CatalogPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogPresenter.swift; sourceTree = "<group>"; };
 		2926EAE730D1529800FB920A /* SortingStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortingStorage.swift; sourceTree = "<group>"; };
 		2926EAE930D1557E00FB920A /* CollectionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionPresenter.swift; sourceTree = "<group>"; };
+		2926EAEB30D53FFB00FB920A /* LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingState.swift; sourceTree = "<group>"; };
+		2926EAF030D540D000FB920A /* error+extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "error+extension.swift"; sourceTree = "<group>"; };
 		3F478ECE29DB474E00F6D39E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		3F478ED029DB476500F6D39E /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		3F68069329CBBAF100B4F915 /* FakeNFT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FakeNFT.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -226,6 +230,7 @@
 		2926EA5730CBCEF800FB920A /* Catalog */ = {
 			isa = PBXGroup;
 			children = (
+				2926EAEB30D53FFB00FB920A /* LoadingState.swift */,
 				2926EA6930CD43C700FB920A /* Order.swift */,
 				2926EA6530CD430A00FB920A /* Profile.swift */,
 				2926EA5830CBCF0000FB920A /* Collection.swift */,
@@ -262,6 +267,14 @@
 			path = CatalogServices;
 			sourceTree = "<group>";
 		};
+		2926EAEF30D540CA00FB920A /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				2926EAF030D540D000FB920A /* error+extension.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
 		3F478ECD29DB473000F6D39E /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
@@ -294,6 +307,7 @@
 		3F68069529CBBAF100B4F915 /* FakeNFT */ = {
 			isa = PBXGroup;
 			children = (
+				2926EAEF30D540CA00FB920A /* Extension */,
 				2926EA6130CBD99C00FB920A /* Catalog */,
 				3F68069629CBBAF100B4F915 /* AppDelegate.swift */,
 				3F68069829CBBAF100B4F915 /* SceneDelegate.swift */,
@@ -588,6 +602,7 @@
 				3FC8C39329D246BA0081F015 /* DateFormatters+Presets.swift in Sources */,
 				2926EAE830D1529F00FB920A /* SortingStorage.swift in Sources */,
 				0CFCB7422A78013E0009A829 /* Nft.swift in Sources */,
+				2926EAF130D540D900FB920A /* error+extension.swift in Sources */,
 				0CF2C2DD2A783CE600FDC837 /* ErrorView.swift in Sources */,
 				0C79EE682A76DE0900EE90EA /* NftDetailPresenter.swift in Sources */,
 				3F68069B29CBBAF100B4F915 /* ProductDetailsTableViewController.swift in Sources */,
@@ -604,6 +619,7 @@
 				2926EA7730CFDB6600FB920A /* CatalogService.swift in Sources */,
 				3FC8C39129D2453B0081F015 /* ExamplePutRequest.swift in Sources */,
 				2926EA6E30CED0B200FB920A /* ProfilePutRequest.swift in Sources */,
+				2926EAEC30D5400100FB920A /* LoadingState.swift in Sources */,
 				0CFCB7462A78064B0009A829 /* NftDetailCellModel.swift in Sources */,
 				0CFCB74B2A780EA80009A829 /* UIView+Constraints.swift in Sources */,
 				3F6806D729CBC50A00B4F915 /* CellsReusingUtils.swift in Sources */,

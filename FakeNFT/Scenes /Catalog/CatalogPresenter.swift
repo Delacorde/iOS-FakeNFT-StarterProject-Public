@@ -13,22 +13,27 @@ enum CollectionsSortType: String {
 final class CatalogPresenter: CatalogPresenterProtocol{
     private let service: CatalogService
     private var collections: [NFTCollection] = []
-    private let sortingStorage = SortingStorage()
+    private let sortingStorage: SortingStorage
     private var sortType: CollectionsSortType = .nftCount
     
-    init(networkClient: NetworkClient) {
-        self.service = CatalogServiceImpl(networkClient: networkClient)
+    weak var stateView: LoadingStateView?
+    
+    init(service: CatalogService, sortingStorage: SortingStorage = SortingStorage()) {
+        self.service = service
         self.sortType = sortingStorage.sortType
+        self.sortingStorage = sortingStorage
     }
     
     func loadCollections(){
+        stateView?.render(state: .loading)
         service.loadCollections{ [weak self] result in
             switch result{
             case .success(let collections):
                 self?.collections = collections
                 self?.applySort()
+                self?.stateView?.render(state: .success)
             case .failure(let error):
-                print(self?.errorMessage(for: error) ?? "")
+                self?.stateView?.render(state: .error(error.userMessage))
             }
         }
     }
@@ -51,17 +56,5 @@ final class CatalogPresenter: CatalogPresenterProtocol{
             }
         }
     }
-    
-    private func errorMessage(for error: Error) -> String{
-        switch error as? NetworkClientError{
-        case .httpStatusCode(let code):
-            return "Ошибка сервера (\(code))"
-        case .urlRequestError(let error):
-            return error.localizedDescription
-        case .urlSessionError:
-            return "Нет подключения к интернету"
-        default:
-            return "Не удалось загрузить данные"
-        }
-    }
 }
+

@@ -16,6 +16,9 @@ final class CollectionPresenter: CollectionPresenterProtocol{
     private var likes: [String] = []
     private var cartIds: [String] = []
     
+    weak var stateView: LoadingStateView?
+    private var loadError: Error?
+    
     init(networkClient: NetworkClient, nftService: NftService, id: String) {
         self.catalogService = CatalogServiceImpl(networkClient: networkClient)
         self.nftService = nftService
@@ -23,6 +26,9 @@ final class CollectionPresenter: CollectionPresenterProtocol{
     }
     
     func viewDidLoad(){
+        loadError = nil
+        stateView?.render(state: .loading)
+        
         let group = DispatchGroup()
         
         group.enter()
@@ -38,12 +44,19 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             group.leave()
         }
         
-        group.notify(queue: .main) {
-            print("всё загружено")
+        group.notify(queue: .main) { [weak self] in
+            guard let self else { return }
+            if let error = self.loadError {
+                self.stateView?.render(state: .error(error.userMessage))
+            } else {
+                self.stateView?.render(state: .success)
+            }
         }
     }
     
     func didTapLike(at index: Int){
+        guard nfts.indices.contains(index) else { return }
+        
         let id = nfts[index].id
         
         let handler: ProfileCompletion = { [weak self] result in
@@ -51,7 +64,7 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             case .success(let profile):
                 self?.likes = profile.likes
             case .failure(let error):
-                print(error)
+                self?.stateView?.render(state: .error(error.userMessage))
             }
         }
         
@@ -63,6 +76,8 @@ final class CollectionPresenter: CollectionPresenterProtocol{
     }
     
     func didTapCart(at index: Int){
+        guard nfts.indices.contains(index) else { return }
+        
         let id = nfts[index].id
         
         let handler: OrderCompletion = { [weak self] result in
@@ -70,7 +85,7 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             case .success(let order):
                 self?.cartIds = order.nfts
             case .failure(let error):
-                print(error)
+                self?.stateView?.render(state: .error(error.userMessage))
             }
         }
         
@@ -88,7 +103,7 @@ final class CollectionPresenter: CollectionPresenterProtocol{
                 self?.collection = collection
                 self?.loadNfts(ids: collection.nfts, completion: completion)
             case .failure(let error):
-                print(error)
+                if self?.loadError == nil { self?.loadError = error }
                 completion()
             }
         }
@@ -100,7 +115,7 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             case .success(let nfts):
                 self?.nfts = nfts
             case .failure(let error):
-                print(error)
+                if self?.loadError == nil { self?.loadError = error }
             }
             completion()
         }
@@ -112,7 +127,7 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             case .success(let profile):
                 self?.likes = profile.likes
             case .failure(let error):
-                print(error)
+                if self?.loadError == nil { self?.loadError = error }
             }
             completion()
         }
@@ -124,7 +139,7 @@ final class CollectionPresenter: CollectionPresenterProtocol{
             case .success(let order):
                 self?.cartIds = order.nfts
             case .failure(let error):
-                print(error)
+                if self?.loadError == nil { self?.loadError = error }
             }
             completion()
         }

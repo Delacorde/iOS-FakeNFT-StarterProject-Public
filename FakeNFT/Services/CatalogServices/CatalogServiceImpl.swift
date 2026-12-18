@@ -8,6 +8,9 @@ typealias OrderCompletion = (Result<Order, Error>) -> Void
 final class CatalogServiceImpl: CatalogService{
     private let networkClient: NetworkClient
     
+    private let likesQueue = DispatchQueue(label: "CatalogService.likes")
+    private let cartQueue = DispatchQueue(label: "CatalogService.cart")
+    
     init(networkClient: NetworkClient) {
         self.networkClient = networkClient
     }
@@ -41,7 +44,7 @@ final class CatalogServiceImpl: CatalogService{
     }
     
     func addLike(id: String, completion: @escaping ProfileCompletion) {
-        updateLikes({ likes in
+        updateLikes({  likes in
             likes.contains(id) ? likes : likes + [id]
         }, completion: completion)
     }
@@ -68,15 +71,24 @@ final class CatalogServiceImpl: CatalogService{
         _ change: @escaping ([String]) -> [String],
         completion: @escaping ProfileCompletion
     ) {
-        networkClient.send(request: ProfileGetRequest(), type: Profile.self) { [weak self] result in
-            switch result {
-            case .success(let profile):
-                let newLikes = change(profile.likes)
-                let request = ProfilePutRequest(catalogDto: ProfileDtoObject(likes: newLikes))
-                self?.networkClient.send(request: request, type: Profile.self, onResponse: completion)
-            case .failure(let error):
-                completion(.failure(error))
+        likesQueue.async { [networkClient] in
+            let semaphore = DispatchSemaphore(value: 0)
+            
+            networkClient.send(request: ProfileGetRequest(), type: Profile.self) { result in
+                switch result {
+                case .success(let profile):
+                    let newLikes = change(profile.likes)
+                    let request = ProfilePutRequest(catalogDto: ProfileDtoObject(likes: newLikes))
+                    networkClient.send(request: request, type: Profile.self){ putResult in
+                        completion(putResult)
+                        semaphore.signal()
+                    }
+                case .failure(let error):
+                    completion(.failure(error))
+                    semaphore.signal()
+                }
             }
+            semaphore.wait()
         }
     }
     
@@ -84,15 +96,24 @@ final class CatalogServiceImpl: CatalogService{
         _ change: @escaping ([String]) -> [String],
         completion: @escaping OrderCompletion
     ) {
-        networkClient.send(request: OrderGetRequest(), type: Order.self) { [weak self] result in
-            switch result {
-            case .success(let order):
-                let newNfts = change(order.nfts)
-                let request = OrdersPutRequest(catalogDto: OrdersDtoObject(nfts: newNfts))
-                self?.networkClient.send(request: request, type: Order.self, onResponse: completion)
-            case .failure(let error):
-                completion(.failure(error))
+        cartQueue.async { [networkClient] in
+            let semaphore = DispatchSemaphore(value: 0)
+            
+            networkClient.send(request: OrderGetRequest(), type: Order.self) {result in
+                switch result {
+                case .success(let order):
+                    let newNfts = change(order.nfts)
+                    let request = OrdersPutRequest(catalogDto: OrdersDtoObject(nfts: newNfts))
+                    networkClient.send(request: request, type: Order.self){ putResult in
+                        completion(putResult)
+                        semaphore.signal()
+                    }
+                case .failure(let error):
+                    completion(.failure(error))
+                    semaphore.signal()
+                }
             }
+            semaphore.wait()
         }
     }
 }

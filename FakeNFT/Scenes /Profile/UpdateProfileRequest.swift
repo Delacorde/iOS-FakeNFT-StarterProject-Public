@@ -1,6 +1,7 @@
 import Foundation
 
 struct UpdateProfileDto: Dto {
+    let likes: [String]? 
     let name: String?
     let description: String?
     let avatar: String?
@@ -23,6 +24,10 @@ struct UpdateProfileDto: Dto {
 
         if let website = website {
             dictionary["website"] = website
+        }
+        
+        if let likes = likes {
+            dictionary["likes"] = likes.joined(separator: ",")
         }
 
         return dictionary

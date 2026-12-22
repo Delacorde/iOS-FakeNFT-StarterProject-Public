@@ -10,11 +10,13 @@ struct ProfileViewModel {
 
 protocol ProfileView: AnyObject {
     func displayProfile(_ model: ProfileViewModel)
+    func setLoading(_ isLoading: Bool)
     func showError(_ message: String)
 }
 
 protocol ProfilePresenter: AnyObject {
     func viewDidLoad()
+    func updateProfile(_ dto: UpdateProfileDto)
 }
 
 final class ProfilePresenterImpl: ProfilePresenter {
@@ -31,8 +33,35 @@ final class ProfilePresenterImpl: ProfilePresenter {
     }
 
     func viewDidLoad() {
+        view?.setLoading(true)
+
         profileService.loadProfile { [weak self] result in
             guard let self = self else { return }
+
+            self.view?.setLoading(false)
+
+            switch result {
+            case .success(let profile):
+                let viewModel = ProfileViewModel(
+                    name: profile.name,
+                    avatar: profile.avatar,
+                    description: profile.description,
+                    website: profile.website
+                )
+                self.view?.displayProfile(viewModel)
+
+            case .failure(let error):
+                self.view?.showError(error.localizedDescription)
+            }
+        }
+    }
+    func updateProfile(_ dto: UpdateProfileDto) {
+        view?.setLoading(true)
+
+        profileService.updateProfile(dto) { [weak self] result in
+            guard let self = self else { return }
+
+            self.view?.setLoading(false)
 
             switch result {
             case .success(let profile):

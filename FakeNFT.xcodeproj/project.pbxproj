@@ -39,6 +39,7 @@
 		2926EAEA30D1558600FB920A /* CollectionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAE930D1557E00FB920A /* CollectionPresenter.swift */; };
 		2926EAEC30D5400100FB920A /* LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAEB30D53FFB00FB920A /* LoadingState.swift */; };
 		2926EAF130D540D900FB920A /* error+extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAF030D540D000FB920A /* error+extension.swift */; };
+		2926EAF330DD62E300FB920A /* CatalogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAF230DD62DA00FB920A /* CatalogViewController.swift */; };
 		3F478ECF29DB474E00F6D39E /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ECE29DB474E00F6D39E /* Colors.swift */; };
 		3F478ED129DB476500F6D39E /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ED029DB476500F6D39E /* Fonts.swift */; };
 		3F603CCD29DB4A53000C43D7 /* ProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 3F603CCC29DB4A53000C43D7 /* ProgressHUD */; };
@@ -114,6 +115,7 @@
 		2926EAE930D1557E00FB920A /* CollectionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionPresenter.swift; sourceTree = "<group>"; };
 		2926EAEB30D53FFB00FB920A /* LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingState.swift; sourceTree = "<group>"; };
 		2926EAF030D540D000FB920A /* error+extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "error+extension.swift"; sourceTree = "<group>"; };
+		2926EAF230DD62DA00FB920A /* CatalogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewController.swift; sourceTree = "<group>"; };
 		3F478ECE29DB474E00F6D39E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		3F478ED029DB476500F6D39E /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		3F68069329CBBAF100B4F915 /* FakeNFT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FakeNFT.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -211,6 +213,7 @@
 		0CFCB7472A7808870009A829 /* Catalog */ = {
 			isa = PBXGroup;
 			children = (
+				2926EAF230DD62DA00FB920A /* CatalogViewController.swift */,
 				2926EAE930D1557E00FB920A /* CollectionPresenter.swift */,
 				2926EAE530D042B400FB920A /* CatalogPresenter.swift */,
 				0CFCB7482A7808900009A829 /* TestCatalogController.swift */,
@@ -590,6 +593,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2926EAF330DD62E300FB920A /* CatalogViewController.swift in Sources */,
 				2926EA7230CEDAC900FB920A /* OrdersPutRequest.swift in Sources */,
 				3FC8C38B29D242E90081F015 /* ProductDetailsTableViewCell.swift in Sources */,
 				3F478ECF29DB474E00F6D39E /* Colors.swift in Sources */,

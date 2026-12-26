@@ -1,8 +1,10 @@
 import Foundation
 
 protocol CatalogPresenterProtocol{
+    var collectionsCount: Int { get }
     func loadCollections()
     func sortCollections(by type: CollectionsSortType)
+    func collectionModel(at indexPath: IndexPath) -> CatalogTableViewModel
 }
 
 enum CollectionsSortType: String {
@@ -15,6 +17,10 @@ final class CatalogPresenter: CatalogPresenterProtocol{
     private var collections: [NFTCollection] = []
     private let sortingStorage: SortingStorage
     private var sortType: CollectionsSortType = .nftCount
+    
+    var collectionsCount: Int {
+        collections.count
+    }
     
     weak var stateView: LoadingStateView?
     
@@ -30,6 +36,7 @@ final class CatalogPresenter: CatalogPresenterProtocol{
             switch result{
             case .success(let collections):
                 self?.collections = collections
+                print(collections)
                 self?.applySort()
                 self?.stateView?.render(state: .success)
             case .failure(let error):
@@ -42,6 +49,12 @@ final class CatalogPresenter: CatalogPresenterProtocol{
         sortType = type
         sortingStorage.sortType = type
         applySort()
+        stateView?.render(state: .success)
+    }
+    
+    func collectionModel(at indexPath: IndexPath) -> CatalogTableViewModel{
+        let collection = collections[indexPath.row]
+        return CatalogTableViewModel(title: collection.name, cover: collection.cover, nftsCount: collection.nfts.count)
     }
     
     private func applySort(){
@@ -55,6 +68,7 @@ final class CatalogPresenter: CatalogPresenterProtocol{
                 $0.nfts.count > $1.nfts.count
             }
         }
+        
     }
 }
 

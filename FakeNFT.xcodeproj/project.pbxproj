@@ -40,6 +40,8 @@
 		2926EAEC30D5400100FB920A /* LoadingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAEB30D53FFB00FB920A /* LoadingState.swift */; };
 		2926EAF130D540D900FB920A /* error+extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAF030D540D000FB920A /* error+extension.swift */; };
 		2926EAF330DD62E300FB920A /* CatalogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EAF230DD62DA00FB920A /* CatalogViewController.swift */; };
+		2926EB6430DD8BAD00FB920A /* CatalogTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EB6330DD8BAD00FB920A /* CatalogTableViewCell.swift */; };
+		2926EC6930DFB79100FB920A /* CatalogTableViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2926EC6830DFB78700FB920A /* CatalogTableViewModel.swift */; };
 		3F478ECF29DB474E00F6D39E /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ECE29DB474E00F6D39E /* Colors.swift */; };
 		3F478ED129DB476500F6D39E /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F478ED029DB476500F6D39E /* Fonts.swift */; };
 		3F603CCD29DB4A53000C43D7 /* ProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 3F603CCC29DB4A53000C43D7 /* ProgressHUD */; };
@@ -116,6 +118,8 @@
 		2926EAEB30D53FFB00FB920A /* LoadingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingState.swift; sourceTree = "<group>"; };
 		2926EAF030D540D000FB920A /* error+extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "error+extension.swift"; sourceTree = "<group>"; };
 		2926EAF230DD62DA00FB920A /* CatalogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewController.swift; sourceTree = "<group>"; };
+		2926EB6330DD8BAD00FB920A /* CatalogTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogTableViewCell.swift; sourceTree = "<group>"; };
+		2926EC6830DFB78700FB920A /* CatalogTableViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogTableViewModel.swift; sourceTree = "<group>"; };
 		3F478ECE29DB474E00F6D39E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		3F478ED029DB476500F6D39E /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		3F68069329CBBAF100B4F915 /* FakeNFT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FakeNFT.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -217,6 +221,7 @@
 				2926EAE930D1557E00FB920A /* CollectionPresenter.swift */,
 				2926EAE530D042B400FB920A /* CatalogPresenter.swift */,
 				0CFCB7482A7808900009A829 /* TestCatalogController.swift */,
+				2926EB6330DD8BAD00FB920A /* CatalogTableViewCell.swift */,
 			);
 			path = Catalog;
 			sourceTree = "<group>";
@@ -233,6 +238,7 @@
 		2926EA5730CBCEF800FB920A /* Catalog */ = {
 			isa = PBXGroup;
 			children = (
+				2926EC6830DFB78700FB920A /* CatalogTableViewModel.swift */,
 				2926EAEB30D53FFB00FB920A /* LoadingState.swift */,
 				2926EA6930CD43C700FB920A /* Order.swift */,
 				2926EA6530CD430A00FB920A /* Profile.swift */,
@@ -609,6 +615,7 @@
 				2926EAF130D540D900FB920A /* error+extension.swift in Sources */,
 				0CF2C2DD2A783CE600FDC837 /* ErrorView.swift in Sources */,
 				0C79EE682A76DE0900EE90EA /* NftDetailPresenter.swift in Sources */,
+				2926EB6430DD8BAD00FB920A /* CatalogTableViewCell.swift in Sources */,
 				3F68069B29CBBAF100B4F915 /* ProductDetailsTableViewController.swift in Sources */,
 				0CFCB7402A78002A0009A829 /* ExamplePutService.swift in Sources */,
 				2926EA7530CFDB3F00FB920A /* CatalogServiceImpl.swift in Sources */,
@@ -621,6 +628,7 @@
 				0CFCB74E2A7817DC0009A829 /* NftStorage.swift in Sources */,
 				2926EA6A30CD43C900FB920A /* Order.swift in Sources */,
 				2926EA7730CFDB6600FB920A /* CatalogService.swift in Sources */,
+				2926EC6930DFB79100FB920A /* CatalogTableViewModel.swift in Sources */,
 				3FC8C39129D2453B0081F015 /* ExamplePutRequest.swift in Sources */,
 				2926EA6E30CED0B200FB920A /* ProfilePutRequest.swift in Sources */,
 				2926EAEC30D5400100FB920A /* LoadingState.swift in Sources */,
@@ -817,6 +825,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -846,6 +855,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;

@@ -17,7 +17,10 @@ final class TabBarController: UITabBarController {
 //            servicesAssembly: servicesAssembly
 //        )
 //        catalogController.tabBarItem = catalogTabBarItem
-        let catalogController = CatalogViewController()
+        let catalogPresenter = CatalogPresenter(service: servicesAssembly.catalogService)
+        let catalogController = CatalogViewController(presenter: catalogPresenter)
+        catalogPresenter.stateView = catalogController
+        
         let catalogNavigationController = UINavigationController(rootViewController: catalogController)
         catalogNavigationController.tabBarItem = catalogTabBarItem
 

@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-final class CatalogViewController: UIViewController{
+final class CatalogViewController: UIViewController, LoadingView, ErrorView{
     private let presenter: CatalogPresenterProtocol
     
     private let collectionsTableView: UITableView = {
@@ -11,6 +11,13 @@ final class CatalogViewController: UIViewController{
         table.separatorStyle = .none
         table.rowHeight = UITableView.automaticDimension
         return table
+    }()
+    
+    let activityIndicator: UIActivityIndicatorView = {
+        let indicator = UIActivityIndicatorView(style: .large)
+        indicator.hidesWhenStopped = true
+        indicator.translatesAutoresizingMaskIntoConstraints = false
+        return indicator
     }()
     
     init(presenter: CatalogPresenterProtocol) {
@@ -24,8 +31,9 @@ final class CatalogViewController: UIViewController{
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        presenter.loadCollections()
         setupUI()
+        setupLoader()
+        presenter.loadCollections()
     }
     
     private func setupUI(){
@@ -39,7 +47,6 @@ final class CatalogViewController: UIViewController{
             style: .plain,
             target: self,
             action: #selector(didTapSortButton))
-        // TODO: Пока не видит цвета исправить на потом
         navigationItem.rightBarButtonItem?.tintColor = .blackDay
         
         view.addSubview(collectionsTableView)
@@ -49,6 +56,14 @@ final class CatalogViewController: UIViewController{
             collectionsTableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             collectionsTableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             collectionsTableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
+        ])
+    }
+    
+    func setupLoader(){
+        view.addSubview(activityIndicator)
+        NSLayoutConstraint.activate([
+            activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
     }
     
@@ -73,11 +88,15 @@ extension CatalogViewController: LoadingStateView{
     func render(state: LoadingState) {
         switch state{
         case .loading:
-            break
+            showLoading()
         case .success:
+            hideLoading()
             self.collectionsTableView.reloadData()
         case .error(let message):
-                print(message)
+            hideLoading()
+            showError(ErrorModel(message: message, actionText: "Повторить") { [weak self] in
+                self?.presenter.loadCollections()
+            })
         }
     }
 }
@@ -96,5 +115,12 @@ extension CatalogViewController: UITableViewDataSource, UITableViewDelegate{
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         179
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let model = presenter.collectionModel(at: indexPath)
+        let controller = CollectionViewController()
+        controller.configure(with: model)
+        navigationController?.pushViewController(controller, animated: true)
     }
 }

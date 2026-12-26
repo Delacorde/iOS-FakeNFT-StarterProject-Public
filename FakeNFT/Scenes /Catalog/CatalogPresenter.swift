@@ -36,7 +36,6 @@ final class CatalogPresenter: CatalogPresenterProtocol{
             switch result{
             case .success(let collections):
                 self?.collections = collections
-                print(collections)
                 self?.applySort()
                 self?.stateView?.render(state: .success)
             case .failure(let error):

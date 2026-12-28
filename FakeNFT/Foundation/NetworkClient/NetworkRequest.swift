@@ -15,6 +15,13 @@ protocol NetworkRequest {
 
 protocol Dto {
     func asDictionary() -> [String: String]
+    func asQueryItems() -> [URLQueryItem]
+}
+
+extension Dto {
+    func asQueryItems() -> [URLQueryItem] {
+        asDictionary().map { URLQueryItem(name: $0.key, value: $0.value) }
+    }
 }
 
 // default values

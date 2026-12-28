@@ -53,7 +53,7 @@ final class CatalogPresenter: CatalogPresenterProtocol{
     
     func collectionModel(at indexPath: IndexPath) -> CatalogTableViewModel{
         let collection = collections[indexPath.row]
-        return CatalogTableViewModel(title: collection.name, cover: collection.cover, nftsCount: collection.nfts.count)
+        return CatalogTableViewModel(id: collection.id, title: collection.name, cover: collection.cover, nftsCount: collection.nfts.count)
     }
     
     private func applySort(){

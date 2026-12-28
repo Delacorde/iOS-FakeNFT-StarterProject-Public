@@ -2,7 +2,7 @@
 import XCTest
 
 final class FakeNFTCatalogTests: XCTestCase {
-    func textSuccessLoadCollections(){
+    func testSuccessLoadCollections(){
         let service = CatalogServiceImpl(networkClient: StubNetworkClient(emulateError: false))
         let presenter = CatalogPresenter(service: service)
         let spy = LoadingStateViewSpy()
@@ -11,7 +11,7 @@ final class FakeNFTCatalogTests: XCTestCase {
         presenter.loadCollections()
         
         XCTAssertEqual(presenter.collectionsCount, 3)
-        XCTAssertEqual(spy.states.count, 2)
+        XCTAssertEqual(spy.states, [.loading, .success])
     }
     
     func testFailureLoadCollections(){
@@ -23,7 +23,7 @@ final class FakeNFTCatalogTests: XCTestCase {
         presenter.loadCollections()
         
         XCTAssertEqual(presenter.collectionsCount, 0)
-        XCTAssertEqual(spy.states.count, 2)
+        XCTAssertEqual(spy.states, [.loading, .error("Не удалось загрузить данные")])
     }
     
     func testSortByNameCollection(){

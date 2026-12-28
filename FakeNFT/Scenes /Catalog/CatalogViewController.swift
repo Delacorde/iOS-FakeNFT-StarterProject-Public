@@ -48,6 +48,7 @@ final class CatalogViewController: UIViewController, LoadingView, ErrorView{
             target: self,
             action: #selector(didTapSortButton))
         navigationItem.rightBarButtonItem?.tintColor = .blackDay
+        navigationItem.rightBarButtonItem?.isEnabled = false
         
         view.addSubview(collectionsTableView)
         
@@ -91,6 +92,7 @@ extension CatalogViewController: LoadingStateView{
             showLoading()
         case .success:
             hideLoading()
+            navigationItem.rightBarButtonItem?.isEnabled = true
             self.collectionsTableView.reloadData()
         case .error(let message):
             hideLoading()

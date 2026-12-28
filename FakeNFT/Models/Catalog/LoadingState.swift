@@ -1,4 +1,4 @@
-enum LoadingState{
+enum LoadingState: Equatable {
     case loading
     case success
     case error(String)

@@ -17,4 +17,8 @@ final class ServicesAssembly {
             storage: nftStorage
         )
     }
+    
+    lazy var catalogService: CatalogService = CatalogServiceImpl(
+        networkClient: networkClient
+    )
 }

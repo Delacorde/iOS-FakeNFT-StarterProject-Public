@@ -1,4 +1,3 @@
-
 import Foundation
 
 struct ProfileViewModel {
@@ -6,6 +5,8 @@ struct ProfileViewModel {
     let avatar: String
     let description: String
     let website: String
+    let nftCount: Int
+    let favoriteCount: Int
 }
 
 protocol ProfileView: AnyObject {
@@ -16,7 +17,10 @@ protocol ProfileView: AnyObject {
 
 protocol ProfilePresenter: AnyObject {
     func viewDidLoad()
-    func updateProfile(_ dto: UpdateProfileDto)
+    func updateProfile(
+        _ dto: UpdateProfileDto,
+        completion: @escaping (Result<ProfileViewModel, Error>) -> Void
+    )
 }
 
 final class ProfilePresenterImpl: ProfilePresenter {
@@ -24,12 +28,12 @@ final class ProfilePresenterImpl: ProfilePresenter {
     private weak var view: ProfileView?
     private let profileService: ProfileService
 
-    init(
-        view: ProfileView,
-        profileService: ProfileService
-    ) {
-        self.view = view
+    init(profileService: ProfileService) {
         self.profileService = profileService
+    }
+
+    func attachView(_ view: ProfileView) {
+        self.view = view
     }
 
     func viewDidLoad() {
@@ -38,45 +42,54 @@ final class ProfilePresenterImpl: ProfilePresenter {
         profileService.loadProfile { [weak self] result in
             guard let self = self else { return }
 
-            self.view?.setLoading(false)
+            DispatchQueue.main.async {
+                self.view?.setLoading(false)
 
-            switch result {
-            case .success(let profile):
-                let viewModel = ProfileViewModel(
-                    name: profile.name,
-                    avatar: profile.avatar,
-                    description: profile.description,
-                    website: profile.website
-                )
-                self.view?.displayProfile(viewModel)
+                switch result {
+                case .success(let profile):
+                    let viewModel = self.makeViewModel(from: profile)
+                    self.view?.displayProfile(viewModel)
 
-            case .failure(let error):
-                self.view?.showError(error.localizedDescription)
+                case .failure(let error):
+                    self.view?.showError(error.localizedDescription)
+                }
             }
         }
     }
-    func updateProfile(_ dto: UpdateProfileDto) {
+
+    func updateProfile(
+        _ dto: UpdateProfileDto,
+        completion: @escaping (Result<ProfileViewModel, Error>) -> Void
+    ) {
         view?.setLoading(true)
 
         profileService.updateProfile(dto) { [weak self] result in
             guard let self = self else { return }
 
-            self.view?.setLoading(false)
+            DispatchQueue.main.async {
+                self.view?.setLoading(false)
 
-            switch result {
-            case .success(let profile):
-                let viewModel = ProfileViewModel(
-                    name: profile.name,
-                    avatar: profile.avatar,
-                    description: profile.description,
-                    website: profile.website
-                )
+                switch result {
+                case .success(let profile):
+                    let viewModel = self.makeViewModel(from: profile)
+                    self.view?.displayProfile(viewModel)
+                    completion(.success(viewModel))
 
-                self.view?.displayProfile(viewModel)
-
-            case .failure(let error):
-                self.view?.showError(error.localizedDescription)
+                case .failure(let error):
+                    completion(.failure(error))
+                }
             }
         }
+    }
+
+    private func makeViewModel(from profile: Profile) -> ProfileViewModel {
+        ProfileViewModel(
+            name: profile.name,
+            avatar: profile.avatar,
+            description: profile.description,
+            website: profile.website,
+            nftCount: profile.nfts.count,
+            favoriteCount: profile.likes.count
+        )
     }
 }

@@ -259,18 +259,21 @@ final class ProfileViewController: UIViewController {
         
         NSLayoutConstraint.activate([
             button.heightAnchor.constraint(greaterThanOrEqualToConstant: 32),
-            
+
             chevron.trailingAnchor.constraint(
                 equalTo: button.trailingAnchor
             ),
             chevron.centerYAnchor.constraint(
                 equalTo: button.centerYAnchor
-            ),
-            button.titleLabel!.trailingAnchor.constraint(
-                lessThanOrEqualTo: chevron.leadingAnchor,
-                constant: -8
             )
         ])
+
+        if let titleLabel = button.titleLabel {
+            titleLabel.trailingAnchor.constraint(
+                lessThanOrEqualTo: chevron.leadingAnchor,
+                constant: -8
+            ).isActive = true
+        }
         
         button.addTarget(
             self,

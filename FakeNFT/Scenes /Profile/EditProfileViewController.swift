@@ -31,14 +31,14 @@ final class EditProfileViewController: UIViewController {
             for: .normal
         )
         button.tintColor = .label
-        button.backgroundColor = .systemGray6
+        button.backgroundColor = UIColor(named: "TextColor")
         button.layer.cornerRadius = 14
         return button
     }()
     
     private let nameTextField: UITextField = {
         let field = UITextField()
-        field.backgroundColor = UIColor.systemGray6
+        field.backgroundColor = UIColor(named: "TextColor")
         field.layer.cornerRadius = 12
         field.font = .systemFont(ofSize: 16)
         
@@ -53,7 +53,7 @@ final class EditProfileViewController: UIViewController {
     
     private let descriptionTextView: UITextView = {
         let textView = UITextView()
-        textView.backgroundColor = UIColor.systemGray6
+        textView.backgroundColor = UIColor(named: "TextColor")
         textView.layer.cornerRadius = 12
         textView.font = .systemFont(ofSize: 16)
         
@@ -69,7 +69,7 @@ final class EditProfileViewController: UIViewController {
     
     private let websiteTextField: UITextField = {
         let field = UITextField()
-        field.backgroundColor = UIColor.systemGray6
+        field.backgroundColor = UIColor(named: "TextColor")
         field.layer.cornerRadius = 12
         field.font = .systemFont(ofSize: 16)
         
@@ -267,6 +267,14 @@ final class EditProfileViewController: UIViewController {
                 websiteStack
             ]
         )
+        descriptionTextView.heightAnchor.constraint(equalToConstant: 132).isActive = true
+        nameTextField.heightAnchor.constraint(
+            equalToConstant: 44
+        ).isActive = true
+
+        websiteTextField.heightAnchor.constraint(
+            equalToConstant: 44
+        ).isActive = true
 
         mainStack.axis = .vertical
         mainStack.alignment = .fill
